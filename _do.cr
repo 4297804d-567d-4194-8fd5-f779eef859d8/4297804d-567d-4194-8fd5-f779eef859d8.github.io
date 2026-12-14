@@ -222,6 +222,7 @@ def build(config)
       }
   end
 
+  # TODO: perhaps migrate to https://github.com/Novage/wt-tracker-rust
   build_rust_app(
     NOSTR_HOST,
     crate: "aquatic_ws",
@@ -1246,6 +1247,10 @@ def update_p2p_media_loader
         wget -q "https://cdn.jsdelivr.net/npm/p2p-media-loader-${pack}@#{P2P_MEDIA_LOADER_VERSION}/dist/$i" -O "assets/js/vendor/${dest}" &
       done
     done
+    #for i in "p2p-media-loader-core-hls.es.min.js"{,.map} ; do
+    #  dest="$i"
+    #  wget -q "https://cdn.jsdelivr.net/npm/p2p-media-loader-core@#{P2P_MEDIA_LOADER_VERSION}/dist/$i" -O "assets/js/vendor/${dest}" &
+    #done
   STRING
 end
 
